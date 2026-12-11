@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo"
 import { site } from "@/lib/site"
 
 export const metadata: Metadata = pageMeta({
-  title: "About — Swedish film production in Stockholm",
+  title: "About — Drama and narrative film production in Stockholm",
   description: site.description,
   path: "/about",
 })

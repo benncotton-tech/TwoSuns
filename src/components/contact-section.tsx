@@ -38,8 +38,9 @@ export function ContactSection() {
           <div>
             <PageIntro heading="h2" eyebrow="Contact" title="Write to Stockholm.">
               <p>
-                One inbox for the house. Billy and Benjamin read it. We answer as
-                people — not a no-reply machine.
+                One inbox for the house — new drama and narrative projects,
+                festivals, press, and the rest. Billy and Benjamin read it. We
+                answer as people — not a no-reply machine.
               </p>
             </PageIntro>
             <p className="mt-8 font-heading text-2xl text-gold sm:text-3xl">
@@ -51,7 +52,7 @@ export function ContactSection() {
               </a>
             </p>
             <p className="mt-3 text-sm text-silver">
-              Swedish production house · Stockholm · {site.domain}
+              Swedish drama and narrative production · Stockholm · {site.domain}
             </p>
             <div className="mt-10 sm:mt-12">
               <HemisphereClocks />

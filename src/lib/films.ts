@@ -47,7 +47,7 @@ export const films: Film[] = [
     logline:
       "Two men, Elisha and David, meet at a bar in Stockholm. Their conversation is awkward and hesitant; neither seems willing to address their relationship or shared past.",
     synopsis:
-      "Elisha and David have arranged to meet. The talk stays stiff. Neither will name what they were to each other, or what they still are. Adam Lundgren and Kim Sulocki play the pair as the evening turns and the past comes up. A film by Billy Chester.",
+      "Elisha and David have arranged to meet. The talk stays stiff. Neither will name what they were to each other, or what they still are. Adam Lundgren and Kim Sulocki play the pair as the evening turns and the past comes up. A Stockholm drama by Billy Chester.",
     credits: [
       { label: "Director", value: "Billy Chester" },
       { label: "Screenplay", value: "Billy Chester" },
@@ -111,7 +111,7 @@ export const films: Film[] = [
     logline:
       "On Gotland, a farmer bound to a life of rigid routine is left to fend for himself when that structure starts to go.",
     synopsis:
-      "Hasse lives inside a small, familiar world built on repetition. When that world begins to shift, he has to face a life he has never had to navigate alone. Oscar Töringe plays him. John Anderson Beavers shot it on the island. A film by Billy Daniel Chester.",
+      "Hasse lives inside a small, familiar world built on repetition. When that world begins to shift, he has to face a life he has never had to navigate alone. Oscar Töringe plays him. John Anderson Beavers shot it on the island. A Gotland narrative short by Billy Daniel Chester.",
     credits: [
       { label: "Director", value: "Billy Daniel Chester" },
       { label: "Cast", value: "Oscar Töringe" },
@@ -141,9 +141,10 @@ export const films: Film[] = [
       order: 1,
       note: "Production, May 2027.",
     },
-    logline: "The next TwoSuns feature. Production begins May 2027.",
+    logline:
+      "The next TwoSuns drama feature. Production begins May 2027.",
     synopsis:
-      "A TwoSuns feature. The picture goes into production in May 2027.",
+      "A TwoSuns narrative feature. The picture goes into production in May 2027.",
   },
 ]
 

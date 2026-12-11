@@ -128,7 +128,8 @@ export function movieJsonLd(film: Film) {
     description: film.logline,
     dateCreated: film.year,
     ...(duration ? { duration } : {}),
-    genre: film.format === "Short" ? "Short film" : film.format,
+    genre:
+      film.format === "Short" ? ["Drama", "Short film"] : ["Drama", "Feature film"],
     productionCompany: {
       "@type": "Organization",
       name: site.name,
@@ -158,17 +159,17 @@ export function filmPageMeta(film: Film): Metadata {
     film.location && film.location !== "TBC" ? `, ${film.location}` : ""
   const formatLabel =
     film.format === "Short"
-      ? "Swedish short film"
+      ? "Swedish drama short"
       : film.format === "Feature"
-        ? "Swedish feature film"
+        ? "Swedish drama feature"
         : film.format
 
   const title =
     film.location === "United States"
-      ? `${film.title} — short film`
+      ? `${film.title} — drama short`
       : `${film.title} — ${formatLabel}${placeNote}`
 
-  const description = `${film.logline} A ${film.format.toLowerCase()} from TwoSuns, the Swedish film production company in Stockholm.`
+  const description = `${film.logline} A narrative ${film.format.toLowerCase()} from TwoSuns, the Stockholm house for Swedish drama and narrative film.`
 
   return pageMeta({
     title,

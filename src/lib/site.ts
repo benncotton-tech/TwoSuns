@@ -3,9 +3,9 @@ export const site = {
   domain: "twosuns.se",
   url: "https://twosuns.se",
   email: "hello@twosuns.se",
-  tagline: "Swedish films for a global audience.",
+  tagline: "Swedish drama and narrative films for a global audience.",
   description:
-    "TwoSuns is a Swedish film production company based in Stockholm. From here we write, shoot, and produce Swedish films for a global audience.",
+    "TwoSuns is a Swedish film production company based in Stockholm. Drama and narrative filmmaking is the house specialty — Swedish films for a global audience.",
 } as const
 
 export const house = {

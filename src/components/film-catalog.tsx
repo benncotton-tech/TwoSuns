@@ -17,8 +17,8 @@ export function FilmCatalog() {
         Shorts.
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-silver sm:text-base">
-        Pictures that have left the house. Features still in work sit in
-        Upcoming, above.
+        Drama and narrative shorts that have left the house. Features still in
+        work sit in Upcoming, above.
       </p>
       <DualRule className="mt-8" />
 
