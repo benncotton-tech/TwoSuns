@@ -25,28 +25,34 @@ export function ContactSection() {
       className="scroll-mt-20 border-t border-cream/10"
       aria-label="Contact"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="grid items-start gap-16 lg:grid-cols-[1fr_1.1fr]">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
             <PageIntro heading="h2" eyebrow="Contact" title="Write to Stockholm.">
               <p>
-                One inbox. Billy and Benjamin read it. We answer as people, not
-                as a no-reply address.
+                One inbox for the house. Billy and Benjamin read it. We answer as
+                people — not a no-reply machine.
               </p>
             </PageIntro>
-            <p className="mt-8 font-heading text-2xl text-gold">
-              <a href={`mailto:${site.email}`} className="hover:text-cream">
+            <p className="mt-8 font-heading text-2xl text-gold sm:text-3xl">
+              <a
+                href={`mailto:${site.email}`}
+                className="hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+              >
                 {site.email}
               </a>
             </p>
             <p className="mt-3 text-sm text-silver">
-              Based in Stockholm · {site.domain}
+              Swedish production house · Stockholm · {site.domain}
             </p>
-            <div className="mt-12">
+            <div className="mt-10 sm:mt-12">
               <HemisphereClocks />
             </div>
           </div>
-          <div className="border border-cream/15 p-6 sm:p-8">
+          <div className="border-t border-cream/15 pt-8 lg:border lg:border-cream/15 lg:p-8 lg:pt-8">
+            <p className="mb-6 text-[0.65rem] uppercase tracking-[0.28em] text-silver lg:sr-only">
+              The letter
+            </p>
             <ContactForm />
           </div>
         </div>
