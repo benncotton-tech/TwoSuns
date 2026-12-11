@@ -1,7 +1,7 @@
 "use client"
 
 import { memo, useEffect, useRef, useState, type MouseEvent, type Ref } from "react"
-import { Volume2Icon, VolumeXIcon } from "lucide-react"
+import { VolumeMutedIcon, VolumeOnIcon } from "@/components/icons"
 import { DeskBurnIn } from "@/components/landing/desk-burn-in"
 import { ReelBoundary } from "@/components/reel-boundary"
 import { Wordmark } from "@/components/wordmark"
@@ -129,13 +129,17 @@ export function CinematicLanding() {
     <section className="landing-hero relative h-[100dvh] min-h-[100dvh] overflow-hidden bg-ink">
       <h1 className="sr-only">TwoSuns</h1>
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        {reduceMotion ? (
-          <img
-            src={reel.poster}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        ) : (
+        {/* Poster paints first so LCP / bandwidth are not held by the reel file. */}
+        <img
+          src={reel.poster}
+          alt=""
+          width={1920}
+          height={1080}
+          decoding="async"
+          fetchPriority="low"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {reduceMotion ? null : (
           <ReelBoundary>
             <LandingReel videoRef={videoRef} />
           </ReelBoundary>
@@ -165,9 +169,9 @@ export function CinematicLanding() {
             )}
           >
             {muted ? (
-              <VolumeXIcon className="size-3.5" />
+              <VolumeMutedIcon className="size-3.5" />
             ) : (
-              <Volume2Icon className="size-3.5" />
+              <VolumeOnIcon className="size-3.5" />
             )}
             <span data-sound-label>{muted ? "Sound" : "Mute"}</span>
           </button>
@@ -193,19 +197,80 @@ const LandingReel = memo(function LandingReel({
 }: {
   videoRef: Ref<HTMLVideoElement | null>
 }) {
+  const localRef = useRef<HTMLVideoElement | null>(null)
+  const [armed, setArmed] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    const arm = () => {
+      if (!cancelled) setArmed(true)
+    }
+    const idleArm = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(arm, { timeout: 2500 })
+      } else {
+        window.setTimeout(arm, 1200)
+      }
+    }
+    // Wait for LCP (or a fallback) before touching the 28MB reel file.
+    let observer: PerformanceObserver | null = null
+    const fallback = window.setTimeout(idleArm, 3500)
+    try {
+      if (typeof PerformanceObserver !== "undefined") {
+        observer = new PerformanceObserver((list) => {
+          if (!list.getEntries().length) return
+          window.clearTimeout(fallback)
+          observer?.disconnect()
+          idleArm()
+        })
+        observer.observe({
+          type: "largest-contentful-paint",
+          buffered: true,
+        })
+      }
+    } catch {
+      idleArm()
+    }
+    return () => {
+      cancelled = true
+      window.clearTimeout(fallback)
+      observer?.disconnect()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!armed) return
+    const video = localRef.current
+    if (!video) return
+    if (!video.getAttribute("src")) {
+      video.src = reel.file
+      try {
+        video.load()
+      } catch {
+        /* ignore */
+      }
+    }
+    if (!video.hasAttribute("data-reel-hold") && !document.hidden) {
+      safePlay(video)
+    }
+  }, [armed])
+
   return (
     <video
-      ref={videoRef}
+      ref={(node) => {
+        localRef.current = node
+        if (typeof videoRef === "function") videoRef(node)
+        else if (videoRef) videoRef.current = node
+      }}
       data-landing-reel="true"
-      src={reel.file}
       poster={reel.poster}
       autoPlay
       playsInline
       loop
       muted
-      preload="auto"
+      preload="none"
       aria-hidden
-      className="h-full w-full object-cover"
+      className="absolute inset-0 h-full w-full object-cover"
     />
   )
 })

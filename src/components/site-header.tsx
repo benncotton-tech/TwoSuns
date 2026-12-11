@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MenuIcon, XIcon } from "lucide-react"
+import { CloseIcon, MenuIcon } from "@/components/icons"
 import { Wordmark } from "@/components/wordmark"
 import { nav } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -169,7 +169,11 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
             )}
             aria-label="TwoSuns home"
           >
-            <Wordmark className="h-8 w-auto sm:h-9" priority />
+            <Wordmark
+              className="h-8 w-auto sm:h-9"
+              sizes="144px"
+              priority={false}
+            />
           </Link>
 
           <nav
@@ -210,7 +214,11 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
             aria-controls={MENU_ID}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
+            {open ? (
+              <CloseIcon className="size-5" />
+            ) : (
+              <MenuIcon className="size-5" />
+            )}
           </button>
         </div>
       </header>
@@ -232,7 +240,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
             aria-label="Close menu"
             onClick={closeMenu}
           >
-            <XIcon className="size-5" />
+            <CloseIcon className="size-5" />
           </button>
         </div>
         <nav

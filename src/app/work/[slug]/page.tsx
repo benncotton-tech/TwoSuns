@@ -1,9 +1,12 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { DualRule } from "@/components/dual-sun"
 import { JsonLd } from "@/components/json-ld"
+import { POSTER_SIZES } from "@/components/film-poster-card"
 import { SafeVideo } from "@/components/safe-video"
+import { VimeoEmbed } from "@/components/vimeo-embed"
 import { films, getFilm, nextFilm } from "@/lib/films"
 import { filmPageMeta, movieJsonLd } from "@/lib/seo"
 
@@ -67,15 +70,10 @@ export default async function FilmPage({ params }: Props) {
         </div>
         <div className="space-y-4">
           {film.trailerVimeoId ? (
-            <div className="aspect-video w-full overflow-hidden border border-cream/15 bg-black">
-              <iframe
-                src={`https://player.vimeo.com/video/${film.trailerVimeoId}?title=0&byline=0&portrait=0`}
-                title={`${film.title} — official trailer`}
-                className="h-full w-full"
-                allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                allowFullScreen
-              />
-            </div>
+            <VimeoEmbed
+              id={film.trailerVimeoId}
+              title={`${film.title} — official trailer`}
+            />
           ) : null}
           {film.reel ? (
             <SafeVideo
@@ -87,10 +85,14 @@ export default async function FilmPage({ params }: Props) {
             />
           ) : null}
           <div className="relative mx-auto aspect-[2/3] w-full max-w-md overflow-hidden border border-cream/15 bg-black lg:max-w-none">
-            <img
+            <Image
               src={film.poster}
               alt={`${film.title} poster`}
-              className="absolute inset-0 h-full w-full object-cover"
+              fill
+              sizes={POSTER_SIZES}
+              quality={100}
+              fetchPriority="high"
+              className="object-cover"
             />
           </div>
         </div>
@@ -109,10 +111,14 @@ export default async function FilmPage({ params }: Props) {
                 key={src}
                 className="relative aspect-[16/9] overflow-hidden border border-cream/10 bg-black"
               >
-                <img
+                <Image
                   src={src}
                   alt={`${film.title} still ${index + 1}`}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  quality={90}
+                  loading="lazy"
+                  className="object-cover"
                 />
               </li>
             ))}

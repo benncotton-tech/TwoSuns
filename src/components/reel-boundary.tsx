@@ -47,6 +47,9 @@ export class ReelBoundary extends Component<Props, State> {
         <img
           src={reel.poster}
           alt=""
+          width={1920}
+          height={1080}
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
       )

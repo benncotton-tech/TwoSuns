@@ -1,7 +1,22 @@
-import { ContactForm } from "@/components/contact-form"
+import dynamic from "next/dynamic"
 import { HemisphereClocks } from "@/components/hemisphere-clocks"
 import { PageIntro } from "@/components/page-intro"
 import { site } from "@/lib/site"
+
+const ContactForm = dynamic(
+  () =>
+    import("@/components/contact-form").then((mod) => ({
+      default: mod.ContactForm,
+    })),
+  {
+    loading: () => (
+      <div
+        className="min-h-80 animate-pulse bg-cream/5"
+        aria-hidden
+      />
+    ),
+  }
+)
 
 export function ContactSection() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { DualRule } from "@/components/dual-sun"
 import { PageIntro } from "@/components/page-intro"
@@ -38,10 +39,14 @@ export default function MerchPage() {
           {merch.map((item) => (
             <li key={item.slug} className="group">
               <div className="relative aspect-[3/4] overflow-hidden border border-cream/10 bg-black">
-                <img
+                <Image
                   src={item.image}
                   alt={`${item.name} — black ${item.kind.toLowerCase()} with the cream TwoSuns wordmark`}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  fill
+                  sizes="(min-width: 640px) 45vw, 100vw"
+                  quality={90}
+                  loading="lazy"
+                  className="object-cover"
                 />
               </div>
               <p className="mt-4 text-[0.6rem] uppercase tracking-[0.2em] text-gold sm:text-[0.65rem] sm:tracking-[0.22em]">
