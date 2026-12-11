@@ -6,7 +6,7 @@ import { site } from "@/lib/site"
 
 export const metadata: Metadata = pageMeta({
   title: "Contact — Write to Stockholm",
-  description: `Reach TwoSuns, the Swedish film production company in Stockholm. One inbox at ${site.email} — for new projects, festivals, press, and merch.`,
+  description: `Reach TwoSuns in Stockholm — Swedish drama and narrative film production. One inbox at ${site.email} for new projects, festivals, press, and merch.`,
   path: "/contact",
 })
 

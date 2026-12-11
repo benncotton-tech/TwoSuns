@@ -28,14 +28,15 @@ const bodoni = Bodoni_Moda({
   display: "swap",
 })
 
-const homeTitle = "TwoSuns — Swedish film production company, Stockholm"
+const homeTitle =
+  "TwoSuns — Drama and narrative film production, Stockholm"
 const homeMeta = pageMeta({
   title: homeTitle,
   description: site.description,
   path: "/",
   absoluteTitle: true,
   image: "/og.jpg",
-  imageAlt: "TwoSuns — Swedish film production company in Stockholm",
+  imageAlt: "TwoSuns — Swedish drama and narrative film production in Stockholm",
 })
 
 export const metadata: Metadata = {

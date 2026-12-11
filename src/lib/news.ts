@@ -43,9 +43,9 @@ export const posts: NewsPost[] = [
     // Laurel poster: drop at public/films/bonde/laurel-poster.jpg, then set image below.
     // image: "/films/bonde/laurel-poster.jpg",
     trailerVimeoId: "1237629432",
-    dek: "The short. Official selection — Shorts Program 7: Courageous Hearts.",
+    dek: "The Gotland drama short. Official selection — Shorts Program 7: Courageous Hearts.",
     body: [
-      "BONDE had its world premiere at the 33rd Austin Film Festival (29 October–5 November 2026). It screened 1 November and 3 November at Galaxy Theatre, Austin, in Shorts Program 7: Courageous Hearts. Billy Daniel Chester wrote and directed. TwoSuns produced.",
+      "BONDE, the narrative short from Gotland, had its world premiere at the 33rd Austin Film Festival (29 October–5 November 2026). It screened 1 November and 3 November at Galaxy Theatre, Austin, in Shorts Program 7: Courageous Hearts. Billy Daniel Chester wrote and directed. TwoSuns produced.",
     ],
   },
   {
@@ -54,9 +54,9 @@ export const posts: NewsPost[] = [
     date: "2026-10-02",
     kind: "coming-up",
     film: "bonde-feature",
-    dek: "The next TwoSuns picture. Production, May 2027.",
+    dek: "The next TwoSuns drama feature. Production, May 2027.",
     body: [
-      "The house’s next feature is BONDE. Production begins May 2027.",
+      "The house’s next narrative feature is BONDE. Production begins May 2027.",
     ],
   },
   {
@@ -64,9 +64,9 @@ export const posts: NewsPost[] = [
     title: "The house is Stockholm.",
     date: "2026-05-02",
     kind: "news",
-    dek: "Two founders. One city. Letters to hello@twosuns.se.",
+    dek: "Drama and narrative film from Stockholm. Letters to hello@twosuns.se.",
     body: [
-      "TwoSuns is a Swedish production company based in Stockholm. Billy came from the United States. Benjamin came from Australia. Both live here. The two overlapping circles in the mark are them — two people, not two countries, not two offices.",
+      "TwoSuns is a Swedish production company based in Stockholm. Drama and narrative filmmaking is the specialty. Billy came from the United States. Benjamin came from Australia. Both live here.",
       "Pictures can be shot elsewhere. The company does not move. If you have a film — not a product — write to the house.",
     ],
   },

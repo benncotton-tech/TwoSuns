@@ -18,8 +18,9 @@ export function AboutSection() {
         >
           <p>
             TwoSuns is a Swedish film production company based in Stockholm.
-            From here we write, shoot, and produce Swedish films for a global
-            audience — shorts on the slate, and a feature going into production.
+            Drama and narrative filmmaking is the specialty. From here we write,
+            shoot, and produce Swedish films for a global audience — shorts on
+            the slate, and a feature going into production.
           </p>
         </PageIntro>
 
