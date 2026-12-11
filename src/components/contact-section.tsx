@@ -11,9 +11,17 @@ const ContactForm = dynamic(
   {
     loading: () => (
       <div
-        className="min-h-80 animate-pulse bg-cream/5"
-        aria-hidden
-      />
+        className="space-y-4"
+        aria-busy="true"
+        aria-live="polite"
+      >
+        <p className="sr-only">Loading the letter</p>
+        <div className="h-11 animate-pulse bg-cream/5" />
+        <div className="h-11 animate-pulse bg-cream/5" />
+        <div className="h-11 animate-pulse bg-cream/5" />
+        <div className="h-40 animate-pulse bg-cream/5" />
+        <div className="h-12 w-full animate-pulse bg-gold/20 sm:w-44" />
+      </div>
     ),
   }
 )
