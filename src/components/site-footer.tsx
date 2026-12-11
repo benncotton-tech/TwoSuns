@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-cream/10 bg-ink">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-16">
         <div>
-          <Wordmark className="h-10 w-auto" />
+          <Wordmark className="h-10 w-auto" sizes="160px" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-silver">
             {site.tagline}
           </p>

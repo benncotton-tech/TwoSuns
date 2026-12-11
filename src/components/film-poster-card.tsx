@@ -1,21 +1,34 @@
+import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import type { Film } from "@/lib/films"
 
+/** Large slate / Upcoming frames — high quality, never tiny thumbs. */
+export const POSTER_SIZES =
+  "(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 88vw"
+
 export function FilmPosterCard({
   film,
   note,
+  priority = false,
 }: {
   film: Film
   note: string
+  priority?: boolean
 }) {
   return (
     <Link href={`/work/${film.slug}`} className="group block">
       <div className="relative aspect-[2/3] overflow-hidden border border-cream/10 bg-black">
-        <img
+        <Image
           src={film.poster}
           alt={`${film.title} poster`}
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          sizes={POSTER_SIZES}
+          quality={100}
+          {...(priority
+            ? { fetchPriority: "high" as const }
+            : { loading: "lazy" as const })}
+          className="object-cover"
         />
       </div>
       <p className="mt-4 text-[0.65rem] uppercase tracking-[0.2em] text-gold sm:text-xs sm:tracking-[0.22em]">

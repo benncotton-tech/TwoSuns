@@ -5,6 +5,10 @@ import { FilmPosterCard } from "@/components/film-poster-card"
 import type { Film } from "@/lib/films"
 import { cn } from "@/lib/utils"
 
+/**
+ * One poster tree for all breakpoints: phone carousel, desktop three-up grid.
+ * Avoids double-fetching the same high-res posters.
+ */
 export function FilmPosterCarousel({
   films,
   label,
@@ -18,6 +22,7 @@ export function FilmPosterCarousel({
   const updateIndex = useCallback(() => {
     const scroller = scrollerRef.current
     if (!scroller) return
+    if (window.matchMedia("(min-width: 1024px)").matches) return
     const slides = Array.from(scroller.children) as HTMLElement[]
     if (slides.length === 0) return
     const start = scroller.scrollLeft
@@ -49,6 +54,7 @@ export function FilmPosterCarousel({
     const scroller = scrollerRef.current
     const slide = scroller?.children[next] as HTMLElement | undefined
     if (!scroller || !slide) return
+    if (window.matchMedia("(min-width: 1024px)").matches) return
     const left = slide.offsetLeft
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     scroller.scrollTo({
@@ -58,6 +64,7 @@ export function FilmPosterCarousel({
   }
 
   function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (window.matchMedia("(min-width: 1024px)").matches) return
     if (event.key === "ArrowRight") {
       event.preventDefault()
       goTo(Math.min(index + 1, films.length - 1))
@@ -72,22 +79,22 @@ export function FilmPosterCarousel({
 
   return (
     <div
-      className="mt-12 lg:hidden"
+      className="mt-12"
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
       onKeyDown={onKeyDown}
     >
-      <p className="sr-only">Swipe sideways to move between shorts.</p>
+      <p className="sr-only lg:hidden">Swipe sideways to move between shorts.</p>
       <ul
         ref={scrollerRef}
         tabIndex={0}
-        className="slate-carousel flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pe-8 pb-1 outline-none"
+        className="slate-carousel flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pe-8 pb-1 outline-none lg:grid lg:snap-none lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12 lg:overflow-visible lg:pe-0 lg:pb-0"
       >
-        {films.map(({ film, note }) => (
+        {films.map(({ film, note }, i) => (
           <li
             key={film.slug}
-            className="w-[88%] max-w-none shrink-0 snap-start"
+            className="w-[88%] max-w-none shrink-0 snap-start lg:w-auto lg:max-w-none lg:shrink"
             aria-label={`${film.title}, ${film.year}`}
           >
             <FilmPosterCard film={film} note={note} />
@@ -96,7 +103,7 @@ export function FilmPosterCarousel({
       </ul>
       {films.length > 1 ? (
         <div
-          className="mt-6 flex items-center justify-center gap-2"
+          className="mt-6 flex items-center justify-center gap-2 lg:hidden"
           role="group"
           aria-label="Slides"
         >
