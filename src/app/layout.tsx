@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next"
 import { Bodoni_Moda, Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { JsonLd } from "@/components/json-ld"
 import { SiteShell } from "@/components/site-shell"
 import { robotsMetadata } from "@/lib/indexing"
 import { landingControlsScript } from "@/lib/landing-controls-script"
+import { organizationJsonLd, pageMeta } from "@/lib/seo"
 import { site } from "@/lib/site"
 import "./globals.css"
 
@@ -24,13 +26,26 @@ const bodoni = Bodoni_Moda({
   display: "swap",
 })
 
+const homeTitle = "TwoSuns — Swedish film production company, Stockholm"
+const homeMeta = pageMeta({
+  title: homeTitle,
+  description: site.description,
+  path: "/",
+  absoluteTitle: true,
+  image: "/og.jpg",
+  imageAlt: "TwoSuns — Swedish film production company in Stockholm",
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "TwoSuns — Boutique film production, Stockholm",
+    default: homeTitle,
     template: "%s · TwoSuns",
   },
-  description: site.description,
+  description: homeMeta.description,
+  alternates: homeMeta.alternates,
+  openGraph: homeMeta.openGraph,
+  twitter: homeMeta.twitter,
   applicationName: site.name,
   robots: robotsMetadata(),
   icons: {
@@ -41,28 +56,6 @@ export const metadata: Metadata = {
       { url: "/favicon.png", type: "image/png", sizes: "192x192" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-  },
-  openGraph: {
-    title: "TwoSuns",
-    description: site.description,
-    url: site.url,
-    siteName: site.name,
-    locale: "en",
-    type: "website",
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "TwoSuns",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TwoSuns",
-    description: site.description,
-    images: ["/og.jpg"],
   },
 }
 
@@ -78,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${geistSans.variable} ${geistMono.variable} ${bodoni.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ink text-cream">
+        <JsonLd data={organizationJsonLd()} />
         <script dangerouslySetInnerHTML={{ __html: landingControlsScript }} />
         <SiteShell>{children}</SiteShell>
         <Analytics />

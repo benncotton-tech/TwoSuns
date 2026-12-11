@@ -11,6 +11,7 @@ import {
   nextPost,
   posts,
 } from "@/lib/news"
+import { newsPageMeta } from "@/lib/seo"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -26,10 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPost(slug)
   if (!post) notFound()
-  return {
-    title: post.title,
-    description: post.dek,
-  }
+  const film = post.film ? getFilm(post.film) : undefined
+  const image = post.image ?? film?.poster
+  const imageAlt = post.image
+    ? post.title
+    : film
+      ? `${film.title} poster`
+      : post.title
+  return newsPageMeta(post, image, imageAlt)
 }
 
 export default async function NewsPostPage({ params }: Props) {

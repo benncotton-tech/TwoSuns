@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { absoluteUrl } from "@/lib/seo"
 import { site } from "@/lib/site"
 
 export default function robots(): MetadataRoute.Robots {
@@ -7,6 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
+    sitemap: absoluteUrl("/sitemap.xml"),
     host: site.url,
   }
 }

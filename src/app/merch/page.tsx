@@ -3,12 +3,18 @@ import Link from "next/link"
 import { DualRule } from "@/components/dual-sun"
 import { PageIntro } from "@/components/page-intro"
 import { merch } from "@/lib/merch"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Merch",
+export const metadata: Metadata = pageMeta({
+  title: "Merch — From the Stockholm house",
   description:
-    "Black TwoSuns hats and t-shirts with the cream house wordmark. A lookbook from Stockholm. Write if you want one.",
-}
+    "Black TwoSuns hats and t-shirts with the cream house wordmark. A small lookbook from the Swedish film production company in Stockholm. Write if you want one.",
+  path: "/merch",
+  image: merch[0]?.image ?? "/og.jpg",
+  imageAlt: merch[0]
+    ? `${merch[0].name} — TwoSuns merch from Stockholm`
+    : "TwoSuns merch from Stockholm",
+})
 
 export default function MerchPage() {
   return (

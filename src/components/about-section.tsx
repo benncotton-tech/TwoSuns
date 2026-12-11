@@ -17,8 +17,9 @@ export function AboutSection() {
           title="Swedish films for a global audience."
         >
           <p>
-            TwoSuns is a Swedish production company based in Stockholm. We
-            produce Swedish films for a global audience.
+            TwoSuns is a Swedish film production company based in Stockholm.
+            From here we write, shoot, and produce Swedish films for a global
+            audience — shorts on the slate, and a feature going into production.
           </p>
         </PageIntro>
 

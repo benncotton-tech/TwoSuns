@@ -2,8 +2,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { DualRule } from "@/components/dual-sun"
+import { JsonLd } from "@/components/json-ld"
 import { SafeVideo } from "@/components/safe-video"
 import { films, getFilm, nextFilm } from "@/lib/films"
+import { filmPageMeta, movieJsonLd } from "@/lib/seo"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -19,10 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const film = getFilm(slug)
   if (!film) notFound()
-  return {
-    title: film.title,
-    description: film.logline,
-  }
+  return filmPageMeta(film)
 }
 
 export default async function FilmPage({ params }: Props) {
@@ -33,6 +32,7 @@ export default async function FilmPage({ params }: Props) {
 
   return (
     <article className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <JsonLd data={movieJsonLd(film)} />
       <p className="text-[0.7rem] uppercase tracking-[0.32em] text-gold">
         <Link href="/#work" className="hover:text-cream">
           Work
