@@ -105,7 +105,29 @@ Official wordmark: `public/twosuns-wordmark.png`. Favicon and Open Graph (`publi
 
 GitHub `main` → Vercel production. There is no database. No password gate. Do not put secrets in git.
 
-The contact form posts to `/api/contact` and acknowledges the letter. It does not send email until you later wire a mailer. Until then, people can still use `hello@twosuns.se`.
+The contact form posts to `/api/contact`. After honeypot, timing, and rate-limit checks pass, the route delivers the letter with [Resend](https://resend.com/). Without `RESEND_API_KEY`, the API still returns success and logs a **mock** delivery so local builds stay unblocked — set the key on Vercel Production (and Preview if you want real mail there). People can always fall back to `hello@twosuns.se`.
+
+### Contact mail env vars
+
+Set these in **Vercel → Project → Settings → Environment Variables** (Production at minimum). Never commit real values.
+
+| Variable | Required | Default | Purpose |
+| --- | --- | --- | --- |
+| `RESEND_API_KEY` | Yes for live mail | — | Resend API key. Missing → mock log only. |
+| `CONTACT_TO` | No | `hello@twosuns.se` | Inbox that receives form letters. |
+| `CONTACT_FROM` | No | `TwoSuns <noreply@twosuns.se>` | From address. Must be on a Resend-verified domain. |
+
+`Reply-To` is set to the submitter’s email so you can answer from the inbox.
+
+### Resend + DNS (twosuns.se)
+
+1. Create a Resend account and add domain **`twosuns.se`**.
+2. In Loopia **DNS-editor**, add the SPF / DKIM (and optional DMARC) records Resend shows. Do **not** remove existing MX if you already receive mail at `hello@`.
+3. Wait until Resend marks the domain **Verified**.
+4. Create an API key and set `RESEND_API_KEY` on Vercel, then redeploy.
+5. Optional: set `CONTACT_FROM` to `TwoSuns <hello@twosuns.se>` once that address is allowed on the verified domain.
+
+Until the domain is verified, Resend will reject sends from `@twosuns.se` — keep `RESEND_API_KEY` unset (mock) or use Resend’s onboarding test address only while testing.
 
 ## Point twosuns.se at Vercel
 
