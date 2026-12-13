@@ -6,6 +6,7 @@ import {
   isHoneypotTripped,
   isTimingSuspicious,
 } from "@/lib/contact"
+import { sendContactLetter } from "@/lib/contact-mail"
 
 // Soft per-instance throttle — enough to blunt naive bursts on a warm isolate.
 const recentHits = new Map<string, number[]>()
@@ -131,6 +132,24 @@ export async function POST(request: Request) {
 
   // Brief pause so the house feels considered — not a machine blink.
   await new Promise((resolve) => setTimeout(resolve, 450))
+
+  const delivery = await sendContactLetter({
+    name: name.trim(),
+    email: email.trim(),
+    company: typeof company === "string" ? company.trim() : "",
+    inquiry,
+    message: message.trim(),
+  })
+
+  if (!delivery.ok) {
+    return NextResponse.json(
+      {
+        error:
+          "The letter could not be delivered just now. Write hello@twosuns.se, or try again in a minute.",
+      },
+      { status: 502 }
+    )
+  }
 
   return ok()
 }
