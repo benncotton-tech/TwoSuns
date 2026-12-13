@@ -1,6 +1,6 @@
 import { DualSun } from "@/components/dual-sun"
 import { Wordmark } from "@/components/wordmark"
-import { founders, house, nav, site } from "@/lib/site"
+import { founders, house, nav, site, social } from "@/lib/site"
 
 export function SiteFooter() {
   return (
@@ -28,6 +28,19 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+          <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {social.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cream/80 hover:text-gold"
+              >
+                {link.label}
+              </a>
+            ))}
+          </p>
         </div>
         <div className="flex flex-col justify-between gap-6">
           <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">

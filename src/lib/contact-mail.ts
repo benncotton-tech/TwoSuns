@@ -12,7 +12,7 @@ export type SendContactResult =
   | { ok: true; mode: "resend" | "mock"; id?: string }
   | { ok: false; error: string }
 
-const DEFAULT_FROM = `TwoSuns <noreply@${site.domain}>`
+const DEFAULT_FROM = `TwoSuns <hello@${site.domain}>`
 const DEFAULT_TO = site.email
 
 function env(name: string): string | undefined {
@@ -22,6 +22,10 @@ function env(name: string): string | undefined {
 
 function inquiryLabel(value: string): string {
   return inquiryLanes.find((lane) => lane.value === value)?.label ?? value
+}
+
+function contactSubject(letter: ContactLetter): string {
+  return `Contact from ${letter.name} · ${inquiryLabel(letter.inquiry)}`
 }
 
 function escapeHtml(value: string): string {
@@ -37,7 +41,7 @@ function buildBodies(letter: ContactLetter): { text: string; html: string } {
   const lane = inquiryLabel(letter.inquiry)
   const company = letter.company.trim() || "—"
   const text = [
-    `New letter to ${site.name}`,
+    `Contact from ${letter.name} · ${lane}`,
     "",
     `Name: ${letter.name}`,
     `Email: ${letter.email}`,
@@ -49,7 +53,7 @@ function buildBodies(letter: ContactLetter): { text: string; html: string } {
 
   const html = `
     <div style="font-family:Georgia,serif;line-height:1.5;color:#111">
-      <p><strong>New letter to ${escapeHtml(site.name)}</strong></p>
+      <p><strong>Contact from ${escapeHtml(letter.name)} · ${escapeHtml(lane)}</strong></p>
       <p>
         <strong>Name:</strong> ${escapeHtml(letter.name)}<br />
         <strong>Email:</strong> ${escapeHtml(letter.email)}<br />
@@ -74,7 +78,7 @@ export async function sendContactLetter(
   const to = env("CONTACT_TO") ?? DEFAULT_TO
   const from = env("CONTACT_FROM") ?? DEFAULT_FROM
   const { text, html } = buildBodies(letter)
-  const subject = `[${site.name}] ${inquiryLabel(letter.inquiry)} — ${letter.name}`
+  const subject = contactSubject(letter)
 
   if (!apiKey) {
     console.info("[contact-mail] mock delivery (RESEND_API_KEY unset)", {

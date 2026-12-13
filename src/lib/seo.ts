@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import type { Film } from "@/lib/films"
 import type { NewsPost } from "@/lib/news"
-import { house, site } from "@/lib/site"
+import { house, site, social } from "@/lib/site"
 
 const DEFAULT_OG = "/og.jpg"
 
@@ -84,6 +84,7 @@ export function organizationJsonLd() {
     slogan: site.tagline,
     logo: absoluteUrl("/twosuns-logo.png"),
     image: absoluteUrl(DEFAULT_OG),
+    sameAs: social.map((link) => link.href),
     address: {
       "@type": "PostalAddress",
       addressLocality: house.city,

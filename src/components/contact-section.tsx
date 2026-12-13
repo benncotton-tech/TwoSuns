@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic"
 import { HemisphereClocks } from "@/components/hemisphere-clocks"
 import { PageIntro } from "@/components/page-intro"
-import { site } from "@/lib/site"
+import { site, social } from "@/lib/site"
 
 const ContactForm = dynamic(
   () =>
@@ -53,6 +53,19 @@ export function ContactSection() {
             </p>
             <p className="mt-3 text-sm text-silver">
               Swedish drama and narrative production · Stockholm · {site.domain}
+            </p>
+            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {social.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/80 hover:text-gold"
+                >
+                  {link.label}
+                </a>
+              ))}
             </p>
             <div className="mt-10 sm:mt-12">
               <HemisphereClocks />

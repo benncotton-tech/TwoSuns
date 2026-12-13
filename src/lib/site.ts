@@ -8,6 +8,19 @@ export const site = {
     "TwoSuns is a Swedish film production company based in Stockholm. Drama and narrative filmmaking is the house specialty — Swedish films for a global audience.",
 } as const
 
+export const social = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/twosuns_film/",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/twosuns-film/",
+  },
+] as const
+
 export const house = {
   city: "Stockholm",
   country: "Sweden",
