@@ -46,7 +46,7 @@ Content lives in TypeScript, not a CMS. After you change a file, the dev server 
 
 ### House copy — `src/lib/site.ts`
 
-Company name, Stockholm house, founders (Billy and Benjamin), nav, contact email (`hello@twosuns.se`), and the inquiry lanes on the letter form.
+Company name, Stockholm house, founders (Billy and Benjamin), nav, contact email (`hello@twosuns.se`), Instagram / LinkedIn (`social`), and the inquiry lanes on the letter form.
 
 ### Pictures — `src/lib/films.ts`
 
@@ -115,9 +115,9 @@ Set these in **Vercel → Project → Settings → Environment Variables** (Prod
 | --- | --- | --- | --- |
 | `RESEND_API_KEY` | Yes for live mail | — | Resend API key. Missing → mock log only. |
 | `CONTACT_TO` | No | `hello@twosuns.se` | Inbox that receives form letters. |
-| `CONTACT_FROM` | No | `TwoSuns <noreply@twosuns.se>` | From address. Must be on a Resend-verified domain. |
+| `CONTACT_FROM` | No | `TwoSuns <hello@twosuns.se>` | From address. Must be on a Resend-verified domain. `CONTACT_FROM` overrides the default. |
 
-`Reply-To` is set to the submitter’s email so you can answer from the inbox.
+Subjects look like `Contact from {name} · {lane}` (no bracketed `[TwoSuns]` prefix). `Reply-To` is the submitter’s email so you can answer from the inbox.
 
 ### Resend + DNS (twosuns.se)
 
@@ -125,7 +125,7 @@ Set these in **Vercel → Project → Settings → Environment Variables** (Prod
 2. In Loopia **DNS-editor**, add the SPF / DKIM (and optional DMARC) records Resend shows. Do **not** remove existing MX if you already receive mail at `hello@`.
 3. Wait until Resend marks the domain **Verified**.
 4. Create an API key and set `RESEND_API_KEY` on Vercel, then redeploy.
-5. Optional: set `CONTACT_FROM` to `TwoSuns <hello@twosuns.se>` once that address is allowed on the verified domain.
+5. Default From is already `TwoSuns <hello@twosuns.se>`. Override with `CONTACT_FROM` only if you need a different verified sender.
 
 Until the domain is verified, Resend will reject sends from `@twosuns.se` — keep `RESEND_API_KEY` unset (mock) or use Resend’s onboarding test address only while testing.
 
