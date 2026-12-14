@@ -1,4 +1,19 @@
+import type { Metadata } from "next"
 import Link from "next/link"
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page is not on the TwoSuns slate.",
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
+  // Clear root-layout homepage canonical so missing URLs are not soft-404 signals.
+  alternates: {
+    canonical: null,
+  },
+}
 
 export default function NotFound() {
   return (
