@@ -46,7 +46,7 @@ Content lives in TypeScript, not a CMS. After you change a file, the dev server 
 
 ### House copy — `src/lib/site.ts`
 
-Company name, Stockholm house, founders (Billy and Benjamin), nav, contact email (`hello@twosuns.se`), Instagram / LinkedIn (`social`), and the inquiry lanes on the letter form.
+Company name, Stockholm house, founders (Billy and Benjamin), nav, contact email (`hello@twosuns.se`), Instagram / LinkedIn / YouTube (`social`), and the inquiry lanes on the letter form.
 
 ### Pictures — `src/lib/films.ts`
 

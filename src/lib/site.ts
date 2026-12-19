@@ -19,6 +19,11 @@ export const social = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/twosuns-film/",
   },
+  {
+    id: "youtube",
+    label: "YouTube",
+    href: "https://www.youtube.com/@twosunsfilm",
+  },
 ] as const
 
 export const house = {
