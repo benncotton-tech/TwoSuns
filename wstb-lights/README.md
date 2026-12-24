@@ -1,6 +1,8 @@
-# WS-TB Lights
+# Light Desk
 
-On-set controller for a NANLINK WS-TB-1. The phone talks Bluetooth to the box. The box talks 2.4 GHz to the lights.
+Standalone on-set controller. It is not part of the TwoSuns website.
+
+Nanlite Forza 500 and Evoke 150C/600C go through a NANLINK WS-TB-1 on 2.4 GHz. Aputure and amaran Sidus fixtures use their own Bluetooth mesh. LiteCloth 2.0 mats can be added with the correct 3000–10000K range; live LiteSync Bluetooth commands are not published.
 
 The newer Evoke 150 and Evoke 600 fixtures are the Evoke 150C and Evoke 600C. Their CCT range is 1000–20000K with G/M ±200. Adding a different NANLINK fixture as a stand-in is what throws that range off. Forza 500 lights stay daylight 5600K and take intensity only.
 

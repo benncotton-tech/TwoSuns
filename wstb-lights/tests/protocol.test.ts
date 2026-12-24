@@ -5,6 +5,7 @@ import { aesCmac } from "../src/cmac.ts";
 import { encodeCct, inferEncoding, PROFILES } from "../src/fixtures.ts";
 import { deriveKeys, encryptNetworkPdu, k2, k4 } from "../src/mesh.ts";
 import { commandsFor, registerChannel } from "../src/protocol.ts";
+import { telinkCct, telinkChecksumOk, telinkOnOff } from "../src/telink.ts";
 
 const key = hexToBytes("2b7e151628aed2a6abf7158809cf4f3c");
 const plain = hexToBytes("6bc1bee22e409f96e93d7e117393172a");
@@ -68,5 +69,16 @@ const cmds = commandsFor({
 });
 assert.equal(cmds.length, 4);
 assert.equal(cmds[2][7] * 256 + cmds[2][8], 5600);
+
+const onPacket = telinkOnOff(true);
+assert.equal(telinkChecksumOk(onPacket), true);
+assert.equal(onPacket[9], 0x8c);
+const cctPacket = telinkCct(5600, 50, 0);
+assert.equal(telinkChecksumOk(cctPacket), true);
+assert.equal(cctPacket[9], 0x82);
+assert.equal(PROFILES["lc-160-2"].cctMin, 3000);
+assert.equal(PROFILES["lc-160-2"].cctMax, 10000);
+assert.equal(PROFILES["ls-600c-pro"].cctMin, 2300);
+assert.equal(PROFILES["ls-600d-pro"].hasCct, false);
 
 console.log("protocol tests passed");

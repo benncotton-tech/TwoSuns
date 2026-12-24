@@ -1,12 +1,30 @@
-export type FixtureModel = "forza-500" | "evoke-150c" | "evoke-600c";
+export type FixtureModel =
+  | "forza-500"
+  | "evoke-150c"
+  | "evoke-600c"
+  | "lc-50-2"
+  | "lc-100-2"
+  | "lc-120-2"
+  | "lc-160-2"
+  | "lc-160rgbww-2"
+  | "ls-600d-pro"
+  | "ls-1200d-pro"
+  | "ls-300x"
+  | "ls-600x-pro"
+  | "ls-600c-pro"
+  | "amaran-300c"
+  | "sidus-custom";
 export type LightMode = "cct" | "hsi";
 export type CctEncoding = "kelvin" | "percent-range" | "percent-legacy";
+export type Radio = "nanlite-24" | "sidus" | "litecloth";
 
 export type FixtureProfile = {
   model: FixtureModel;
   label: string;
   short: string;
-  kind: "daylight" | "full-color";
+  brand: "Nanlite" | "Intellytech" | "Aputure";
+  radio: Radio;
+  kind: "daylight" | "bi-color" | "full-color";
   cctMin: number;
   cctMax: number;
   gmMin: number;
@@ -14,14 +32,22 @@ export type FixtureProfile = {
   hasCct: boolean;
   hasGm: boolean;
   hasHsi: boolean;
+  live: boolean;
   note: string;
 };
 
+function profile(
+  partial: Omit<FixtureProfile, "short"> & { short?: string },
+): FixtureProfile {
+  return { short: partial.label, ...partial };
+}
+
 export const PROFILES: Record<FixtureModel, FixtureProfile> = {
-  "forza-500": {
+  "forza-500": profile({
     model: "forza-500",
     label: "Forza 500",
-    short: "Forza 500",
+    brand: "Nanlite",
+    radio: "nanlite-24",
     kind: "daylight",
     cctMin: 5600,
     cctMax: 5600,
@@ -30,12 +56,15 @@ export const PROFILES: Record<FixtureModel, FixtureProfile> = {
     hasCct: false,
     hasGm: false,
     hasHsi: false,
-    note: "Daylight 5600K. Intensity only.",
-  },
-  "evoke-150c": {
+    live: true,
+    note: "Daylight 5600K. Intensity only, through the WS-TB-1.",
+  }),
+  "evoke-150c": profile({
     model: "evoke-150c",
     label: "Evoke 150C",
     short: "Evoke 150",
+    brand: "Nanlite",
+    radio: "nanlite-24",
     kind: "full-color",
     cctMin: 1000,
     cctMax: 20000,
@@ -44,12 +73,15 @@ export const PROFILES: Record<FixtureModel, FixtureProfile> = {
     hasCct: true,
     hasGm: true,
     hasHsi: true,
-    note: "1000–20000K, G/M ±200.",
-  },
-  "evoke-600c": {
+    live: true,
+    note: "1000–20000K, G/M ±200. Through the WS-TB-1.",
+  }),
+  "evoke-600c": profile({
     model: "evoke-600c",
     label: "Evoke 600C",
     short: "Evoke 600",
+    brand: "Nanlite",
+    radio: "nanlite-24",
     kind: "full-color",
     cctMin: 1000,
     cctMax: 20000,
@@ -58,9 +90,71 @@ export const PROFILES: Record<FixtureModel, FixtureProfile> = {
     hasCct: true,
     hasGm: true,
     hasHsi: true,
-    note: "1000–20000K, G/M ±200.",
-  },
+    live: true,
+    note: "1000–20000K, G/M ±200. Through the WS-TB-1.",
+  }),
+  "lc-50-2": cloth("lc-50-2", "LiteCloth LC-50 2.0", false),
+  "lc-100-2": cloth("lc-100-2", "LiteCloth LC-100 2.0", false),
+  "lc-120-2": cloth("lc-120-2", "LiteCloth LC-120 2.0", false),
+  "lc-160-2": cloth("lc-160-2", "LiteCloth LC-160 2.0", false),
+  "lc-160rgbww-2": cloth("lc-160rgbww-2", "LiteCloth LC-160RGBWW 2.0", true),
+  "ls-600d-pro": sidus("ls-600d-pro", "LS 600d Pro", "daylight", 5600, 5600, false, false),
+  "ls-1200d-pro": sidus("ls-1200d-pro", "LS 1200d Pro", "daylight", 5600, 5600, false, false),
+  "ls-300x": sidus("ls-300x", "LS 300x", "bi-color", 2700, 6500, false, false),
+  "ls-600x-pro": sidus("ls-600x-pro", "LS 600x Pro", "bi-color", 2700, 6500, false, false),
+  "ls-600c-pro": sidus("ls-600c-pro", "LS 600c Pro", "full-color", 2300, 10000, true, true),
+  "amaran-300c": sidus("amaran-300c", "amaran 300c", "full-color", 2500, 7500, true, true),
+  "sidus-custom": sidus("sidus-custom", "Other Sidus fixture", "bi-color", 2700, 6500, true, true),
 };
+
+function cloth(model: FixtureModel, label: string, color: boolean): FixtureProfile {
+  return profile({
+    model,
+    label,
+    brand: "Intellytech",
+    radio: "litecloth",
+    kind: color ? "full-color" : "bi-color",
+    cctMin: 3000,
+    cctMax: 10000,
+    gmMin: color ? -100 : 0,
+    gmMax: color ? 100 : 0,
+    hasCct: true,
+    hasGm: color,
+    hasHsi: color,
+    live: false,
+    note: color
+      ? "3000–10000K, G/M, HSI. Bluetooth via LiteSync+. Live commands are not published."
+      : "3000–10000K. Bluetooth via LiteSync+. Live commands are not published.",
+  });
+}
+
+function sidus(
+  model: FixtureModel,
+  label: string,
+  kind: FixtureProfile["kind"],
+  cctMin: number,
+  cctMax: number,
+  gm: boolean,
+  hsi: boolean,
+): FixtureProfile {
+  const range = cctMin === cctMax ? `${cctMin}K` : `${cctMin}–${cctMax}K`;
+  return profile({
+    model,
+    label,
+    brand: "Aputure",
+    radio: "sidus",
+    kind,
+    cctMin,
+    cctMax,
+    gmMin: gm ? -10 : 0,
+    gmMax: gm ? 10 : 0,
+    hasCct: cctMin !== cctMax,
+    hasGm: gm,
+    hasHsi: hsi,
+    live: true,
+    note: `${range}. Sidus Mesh Bluetooth.`,
+  });
+}
 
 export const CCT_PRESETS = [1800, 2700, 3200, 4300, 5600, 6500, 8000, 10000];
 
