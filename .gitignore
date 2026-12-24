@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# WS-TB lighting app
+wstb-lights/node_modules
+wstb-lights/dist
